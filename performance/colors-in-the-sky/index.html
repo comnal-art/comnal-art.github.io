@@ -192,7 +192,37 @@
     #photos .additional-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:18px; margin-top:24px }
     #photos .additional-photos figure { margin:0 }
     #photos .pair { align-items:center }
+  
+    .audio-archive h3 { margin-top:0; font-size:1.15rem; font-weight:400; }
+    .audio-archive h3 [lang="en"] { font-size:inherit; color:inherit; }
+    .archive-player { margin-top:22px; padding:16px 0 12px; border-top:1px solid #ddd; border-bottom:1px solid #ddd; }
+    .archive-player audio { display:none; }
+    .archive-player-controls { display:flex; align-items:center; gap:18px; }
+    .archive-player-controls button { font:inherit; color:inherit; border:1px solid #bbb; background:#fff; padding:7px 12px; cursor:pointer; white-space:nowrap; min-width:106px; }
+    .archive-player-controls button:disabled { cursor:default; color:#666; }
+    .archive-player-controls input { flex:1; min-width:0; accent-color:#222; cursor:pointer; }
+    .archive-time { font-size:.78rem; color:#666; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .archive-status { margin-top:8px; min-height:1.5em; }
+    .archive-poem { margin-top:20px; }
+    .poem-columns { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:36px; }
+    .poem-columns article { font-size:.9rem; color:#212121; line-height:1.95; }
+    .poem-columns h4 { font-size:inherit; font-weight:400; margin:0 0 30px; }
+    .poem-columns p { margin:0 0 1.2em; }
+    .poem-columns rt { font-size:.53em; }
+    .poem-en { text-align:right; font-style:italic; }
+    .poem-en .poem-author { margin-top:48px; }
+    @media (max-width:540px) {
+      .archive-player-controls { gap:10px; flex-wrap:wrap; }
+      .archive-player-controls button { min-width:0; }
+      .archive-player-controls input { flex:1 1 100%; order:3; width:100%; }
+      .archive-time { margin-left:auto; }
+      .poem-columns { grid-template-columns:1fr; gap:52px; }
+      .poem-en { text-align:right; }
+    }
+
   </style>
+  <script defer src="../../assets/vendor/hls-1.6.13.light.min.js"></script>
+  <script defer src="../../assets/audio/morning-star/player.js"></script>
 </head>
 <body>
   <header>
@@ -212,6 +242,126 @@
     <p class="note">この公演は終了しました。　This performance has ended.</p>
     </section>
     
+    <section id="morning-star" class="audio-archive">
+      <h2>音源・テキスト　Audio &amp; Text</h2>
+      <h3>夜明けの星　<span lang="en">Morning Star</span></h3>
+      <p class="note">詩　Roy Taro</p>
+      <div id="morning-star-player" class="archive-player" data-playlist="../../assets/audio/morning-star/index.m3u8">
+        <audio id="morning-star-audio" preload="none" playsinline controlslist="nodownload" aria-label="夜明けの星 / Morning Star"></audio>
+        <div class="archive-player-controls">
+          <button type="button" id="morning-star-play" aria-controls="morning-star-audio" disabled>再生 / Play</button>
+          <input id="morning-star-seek" type="range" min="0" max="405.952" step=".1" value="0" aria-label="再生位置 / Playback position" disabled>
+          <span class="archive-time" aria-hidden="true"><span id="morning-star-elapsed">0:00</span> / 6:46</span>
+        </div>
+        <p class="archive-status note" id="morning-star-status" role="status">ページ内で再生できます。 / Listen on this page.</p>
+        <noscript><p class="note">音源の再生にはJavaScriptが必要です。 / JavaScript is required for audio playback.</p></noscript>
+      </div>
+      <details class="archive-poem" id="morning-star-text">
+        <summary>詩を読む　Read the poem</summary>
+        <div class="poem-columns">
+          <article lang="ja" class="poem-ja" aria-label="夜明けの星">
+            <h4>『夜明けの星』</h4>
+            <p>ーはじめの炎が<br>
+遠い海から<br>
+わたしたちを見つめている</p>
+<p>遠くからきこえてくる<br>
+音が<br>
+水晶のように<br>
+夜になりひびく</p>
+<p>森が<br>
+家たちのうらで<br>
+空にむかって<br>
+のびる</p>
+<p>静かな光<br>
+田園が<br>
+金色の<ruby>稲<rt>いね</rt></ruby>をたたえて</p>
+<p>波打ち際に<br>
+桃色の花が咲く</p>
+<p>夜明けの星よ<br>
+君は<br>
+おそれを知らない</p>
+<p>夜はどこからやってくるのだろうか</p>
+<p>そして朝が来て<br>
+星はどこへ消えていくのだろうか</p>
+<p>空が<br>
+朝の光りに<br>
+燃えている</p>
+<p>燃え立った<br>
+水平線を<br>
+たゆたう<br>
+雲のかたち</p>
+<p>道の果て<br>
+<ruby>街路<rt>がいろ</rt></ruby>の<ruby>樹<rt>き</rt></ruby>が<br>
+孤独に<br>
+ふるえている</p>
+<p>山頂で<br>
+蝶たちが舞っている</p>
+<p>陽ざしが<ruby>白雪<rt>しらゆき</rt></ruby>のように<br>
+さらさらと降る</p>
+<p>夜が明けるときに<br>
+かがやいた<ruby>明星<rt>みょうじょう</rt></ruby>が</p>
+<p>真っ白な<br>
+<ruby>真昼<rt>まひる</rt></ruby>の天空の<br>
+どこかで</p>
+<p>燃えるように<br>
+たたずんでいる</p>
+          </article>
+          <article lang="en" class="poem-en" aria-label="Morning Star">
+            <h4>Morning Star</h4>
+            <p>— The first flame<br>
+gazes to<br>
+us<br>
+from the pearl<br>
+grayish horizon</p>
+<p>A sound<br>
+echoing from the distant line<br>
+singing like<br>
+white nights</p>
+<p>The forest<br>
+behind the houses<br>
+stands<br>
+to the stars</p>
+<p>Quiet light —<br>
+The fields<br>
+heavy with golden rice</p>
+<p>Roses<br>
+bloom<br>
+at the water’s rim</p>
+<p>O<br>
+Morning star,<br>
+fearless light in the sky</p>
+<p>Where does the night come from?</p>
+<p>when morning comes,<br>
+where are the stars going to?</p>
+<p>The heaven<br>
+burns<br>
+as the morning ray</p>
+<p>The shape of clouds<br>
+adrift<br>
+across<br>
+the pearl<br>
+grayish horizon</p>
+<p>At the road’s end<br>
+a street tree<br>
+trembles<br>
+alone</p>
+<p>At the summit<br>
+where the butterflies’ realm</p>
+<p>The sunlight falls<br>
+like snowish white</p>
+<p>At the dawn<br>
+the morning star appears—</p>
+<p>somewhere<br>
+in the middle of<br>
+the heavens</p>
+<p>it stands still<br>
+as if burning</p>
+            <p class="poem-author">Roy Taro</p>
+          </article>
+        </div>
+      </details>
+    </section>
+
     <section id="photos">
     <h2>公演写真　Performance Photos</h2>
     <figure><img src="../../assets/images/colors-in-the-sky-15.webp" width="2048" height="1365" loading="eager" alt="色の重なる筆跡を背景に、左から大里健伍のギター、坂城日日の朗読、中しまりんの箏"></figure>
